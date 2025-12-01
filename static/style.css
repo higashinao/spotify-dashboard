@@ -1,0 +1,130 @@
+/*
+ * ========================================
+ * Figma風モダンデザインシステム (ダークモード)
+ * ========================================
+ */
+:root {
+    /* 色 (Colors) */
+    --color-primary: #1DB954;       /* Spotifyグリーンをメインカラーに */
+    --color-background: #121212;    /* 背景色 (ダークグレー) */
+    --color-surface-dark: #181818;  /* メインのサーフェス色 (カード背景) */
+    --color-surface-light: #282828; /* ホバー時のサーフェス色 */
+    --color-text-primary: #FFFFFF;  /* メインの文字色 (白) */
+    --color-text-secondary: #B3B3B3;/* サブの文字色 (薄いグレー) */
+    --color-border: #404040;        /* 境界線 */
+
+    /* 形状 (Shape & Shadow) */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4); /* 暗い背景に馴染む影 */
+
+    /* スペース (Spacing) */
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+}
+
+/*
+ * ========================================
+ * グローバル & レイアウト
+ * ========================================
+ */
+body {
+    margin: 0;
+    padding: var(--spacing-lg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    min-height: 100vh;
+}
+
+h1 {
+    font-size: 2rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-lg);
+}
+
+h2 {
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+}
+
+/* リンク */
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #1ed760; /* 明るいグリーン */
+}
+
+/*
+ * ========================================
+ * カードレイアウト (ダッシュボード用)
+ * ========================================
+ */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.card {
+    background-color: var(--color-surface-dark);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-md);
+    transition: background-color 0.2s;
+}
+
+.card:hover {
+    background-color: var(--color-surface-light);
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-primary);
+}
+
+/*
+ * ========================================
+ * ボタン & フォーム
+ * ========================================
+ */
+.btn-primary {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--color-primary);
+    color: var(--color-background); /* ボタンの文字は背景色に */
+    border-radius: var(--border-radius-md);
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #1ed760; 
+}
+
+/*
+ * ========================================
+ * モバイル対応
+ * ========================================
+ */
+@media (max-width: 600px) {
+    body {
+        padding: var(--spacing-md);
+    }
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* スマホでは1列表示 */
+    }
+    h1 {
+        font-size: 1.75rem;
+    }
+}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}ダッシュボード{% endblock %}
+
+{% block content %}
+<h1 class="welcome-message">👋 こんにちは、{{ spotify_data.user_display_name }}さん！</h1>
+
+<div class="dashboard-grid">
+    
+    <div class="card weather-card">
+        <div class="card-title"><i class="fas fa-cloud-sun"></i> 天気情報 ({{ weather_data.city }})</div>
+        {% if weather_data %}
+            <p><strong>現在の気温:</strong> {{ weather_data.temp }}°C</p>
+            <p><strong>状況:</strong> {{ weather_data.description }}</p>
+        {% else %}
+            <p>天気予報データを取得できませんでした。</p>
+        {% endif %}
+    </div>
+
+    <div class="card spotify-card">
+        <div class="card-title"><i class="fas fa-music"></i> あなたのトップトラック</div>
+        <ol class="track-list">
+            {% for track in spotify_data.tracks %}
+                <li>
+                    <a href="{{ track.url }}" target="_blank">{{ track.name }}</a> 
+                    <span class="artist-name">- {{ track.artist }}</span>
+                </li>
+            {% else %}
+                <p>トップトラックデータを取得できませんでした。</p>
+            {% endfor %}
+        </ol>
+    </div>
+
+    <div class="card stats-card">
+        <div class="card-title"><i class="fas fa-chart-line"></i> 統計と情報</div>
+        <p>このエリアには、Spotifyや他のサービスから取得した統計情報を表示できます。</p>
+        <p class="small-text">最後に天気情報を更新: {{ weather_data.last_updated }}</p>
+    </div>
+
+</div>
+{% endblock %}

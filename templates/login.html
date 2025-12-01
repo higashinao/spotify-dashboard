@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}ログイン{% endblock %}
+
+{% block content %}
+<div class="login-box">
+    <h1>ダッシュボードへようこそ</h1>
+    <p>このアプリは、あなたのSpotifyデータと天気予報を統合します。</p>
+    
+    <div class="card login-card">
+        <p>Spotifyアカウントに接続して開始してください。</p>
+        <a href="{{ url_for('login') }}" class="btn-primary btn-spotify">
+            <i class="fab fa-spotify"></i> Spotifyでログイン
+        </a>
+    </div>
+</div>
+{% endblock %}
